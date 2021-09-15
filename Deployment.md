@@ -1,4 +1,4 @@
-# Preparation {#preparation .unnumbered}
+# Preparation 
 
 In this section, you should prepare the following tools that need to be
 set up in your development environment before working with the
@@ -109,21 +109,21 @@ starts.
 
     1.  Choose GKE Standard
 
-        ![](images/image-1.png){#fig:step1 width="0.7\\linewidth"}
+        ![](images/image-1.png)
 
     2.  Give the cluster the name 'fltk-cluster'
 
-        ![](images/image-2.png){#fig:step1 width="0.7\\linewidth"}
+        ![](images/image-2.png)
 
     3.  Select *'default-pool'* in the left pane and set *'size'* to
         $2$.
 
-        ![](images/image-3.png){#fig:step1 width="0.7\\linewidth"}
+        ![](images/image-3.png)
 
     4.  Select *'Nodes'* under *'Default pool'*. Under *'Machine Type'*
         select `e2-standard-2`.
 
-        ![](images/image-4.png){#fig:step1 width="0.7\\linewidth"}
+        ![](images/image-4.png)
 
     5.  Click \[+\] ADD NODE POOL. Select pool-1 and rename the pool to
         *'fltk-pool'*. Set the number of nodes to 0, this will prevent
@@ -132,12 +132,12 @@ starts.
         experiments you can resize this node pool accordingly to save
         credits.
 
-        ![](images/image-5.png){#fig:step1 width="0.7\\linewidth"}
+        ![](images/image-5.png)
 
     6.  Under *'fltk-pool'* select *'Nodes'*. Under *'Machine type'*
         select `e2-standard-4`.
 
-        ![](images/image-6.png){#fig:step1 width="0.7\\linewidth"}
+        ![](images/image-6.png)
 
     7.  Under *'fltk-pool'* select *'Metadata'*. Under *'Node taints
         (beta)'* Click \[+\] ADD TAINT and fill using:
@@ -148,7 +148,7 @@ starts.
           Value    `normal`
           -------- ---------------
 
-        ![](images/image-7.png){#fig:step1 width="0.7\\linewidth"}
+        ![](images/image-7.png)
 
     The above overview describes a possible (minimal) configuration of a
     cluster, you may tweak the configurations to your liking. In the
@@ -316,7 +316,7 @@ starts.
         kustomize build apps/pytorch-job/upstream/overlays/kubeflow | kubectl apply -f -
         ```
 
-# In class instruction {#in-class-instruction .unnumbered}
+# In class instruction 
 
 After preparing and installing the tools on GCP and your machine, we are
 ready to launch our desired experiment on the prepared cluster.
@@ -326,7 +326,7 @@ model training on the MNIST dataset. We evaluate the learning method
 with accuracy, training loss, and training time. We will explain the
 details in the class.
 
-## Create experiment Namespace {#create-experiment-namespace .unnumbered}
+## Create experiment Namespace 
 
 Create your namespace in your cluster, which will later be used to
 deploy experiments. This guide (and the default setup of the project)
@@ -338,7 +338,7 @@ running these commands.
 kubectl create namespace test
 ```
 
-## Installing NFS {#installing-nfs .unnumbered}
+## Installing NFS 
 
 During the execution, *ReadWriteMany* persistent volumes are needed.
 This is because each training processes master pod uses a
@@ -387,7 +387,7 @@ completes before the readers are spawned (and thus allowing for
 ReadWriteOnce to be allowed during deployment). For more information
 consult the Kubernetes and GKE Kubernetes.
 
-## Creating and uploading Docker container {#creating-and-uploading-docker-container .unnumbered}
+## Creating and uploading Docker container 
 
 On your remote cluster, you need to have set up a docker registry. For
 example, Google provides the Google Container Registry (GCR). In this
@@ -451,7 +451,7 @@ DOCKER_BUILDKIT=1 docker build . --tag gcr.io/<project-id>/fltk
 docker push gcr.io/<project-id>/fltk
 ```
 
-## Setting up the Extractor {#setting-up-the-extractor .unnumbered}
+## Setting up the Extractor 
 
 This section only needs to be run once, as this will set up the
 TensorBoard service, as well as create the Volumes needed for the
@@ -491,7 +491,7 @@ kubectl cp --namespace test fl-extractor:/opt/federation-lab/logging ./logging
 Which will copy the data to a directory logging (you may have to create
 this directory using `mkdir logging`).
 
-## Launching an experiment {#launching-an-experiment .unnumbered}
+## Launching an experiment 
 
 We have now completed the setup of the project and can continue by
 running actual experiments. If no errors occur, this should. You may
@@ -512,21 +512,3 @@ default configuration. As described in the
 file of the `Orchestrator`s Helm chart
 
 
-[^1]: BuildKit is supported since `docker 18.09`, you can check by
-    running `docker –version` and verify that it is up-to-date
-
-[^2]: See also the course *BrightSpace $\mapsto$ Content Section
-    $\mapsto$ Group Project*. For more information on redeeming coupons,
-    you can also consult the Google Cloud
-    [docs](https://cloud.google.com/billing/docs/how-to/edu-grants)
-
-[^3]: This will automatically spawn compute instances according to your
-    configuration. With default settings, this means that you can create
-    only 8 nodes, with a limited number of CPUs. For more information
-    about these quota's refer to
-    [https://cloud.google.com/compute/quotas](the docs)
-
-[^4]: Running the command with WSL may result in issues with port
-    forwarding (needed for Kubernetes Dashboard).
-
-[^5]: Or those running Gentoo :)
