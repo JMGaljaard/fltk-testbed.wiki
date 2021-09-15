@@ -5,7 +5,7 @@ set up in your development environment before working with the
 (Kubernetes) FLTK. Please make sure you install all of them before class
 starts.
 
--   Install `docker` on your laptop (with support for `BUILD_KIT`[^1])
+-   Install `docker` on your laptop (with support for `BUILD_KIT`)
 
     -   We suggest you to do its [simple
         tutorial](https://docs.docker.com/get-started/) after
@@ -16,7 +16,7 @@ starts.
 -   Redeem your academic coupon on Google Cloud Platform.
 
     -   Get your Google Cloud Coupon using this
-        [link](https://gcp.secure.force.com/GCPEDU?cid=mu2a6ZnFxUhgvEIzItl5E3WFOsyatIJTA18YIQACGA%2FrdCRUfvFv1tvn3XDoYsOL/)[^2].
+        [link](https://gcp.secure.force.com/GCPEDU?cid=mu2a6ZnFxUhgvEIzItl5E3WFOsyatIJTA18YIQACGA%2FrdCRUfvFv1tvn3XDoYsOL/).
         Make sure that you are logged in with the Google account that is
         linked to your project when redeeming the coupon.
 
@@ -103,7 +103,7 @@ starts.
 
 -   Create your cluster in the Kubernetes Engine API. Here we provide an
     overview of a minimal setup, you may later want to create a new
-    cluster, or change settings to your liking[^3].\
+    cluster, or change settings to your liking.\
     Choose Kubernetes Engine in the *Hamburger menu* (left upper corner
     of the Google Console).
 
@@ -251,7 +251,7 @@ starts.
         tool will be used to deploy the KubeFlow instance. Version 3.2.0
         is needed, as otherwise, the deployment of KubeFlow fails. For
         the next commands to work, you need to add Kustomize 3.2.0 to
-        your path. This can be done as follows on Linux/WSL[^4]:
+        your path. This can be done as follows on Linux/WSL:
 
         -   Download the binary from [release
             v3.2.0](https://github.com/kubernetes-sigs/kustomize/releases/tag/v3.2.0)
@@ -260,7 +260,7 @@ starts.
             you may need to change the file permissions as (command 2).
             Change `<version>` to `linux` when running on WSL/linux, or
             `darwin` when running on an x86/amd64 macOS machine. For ARM
-            machines[^5], you'll need to compile `kustomize` from source
+            machines, you'll need to compile `kustomize` from source
             (using GO).
 
             ``` bash
