@@ -13,13 +13,6 @@ starts.
 
 -   Create a Google Cloud Platform account.
 
--   Redeem your academic coupon on Google Cloud Platform.
-
-    -   Get your Google Cloud Coupon using this
-        [link](https://gcp.secure.force.com/GCPEDU?cid=mu2a6ZnFxUhgvEIzItl5E3WFOsyatIJTA18YIQACGA%2FrdCRUfvFv1tvn3XDoYsOL/).
-        Make sure that you are logged in with the Google account that is
-        linked to your project when redeeming the coupon.
-
 -   Go to Google Cloud Platform (GCP) and create a project in the GCP
     environment (see also
     [docs](https://cloud.google.com/resource-manager/docs/creating-managing-projects)).
