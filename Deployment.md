@@ -5,19 +5,55 @@ set up in your development environment before working with the
 (Kubernetes) FLTK. Please make sure you install all of them before class
 starts.
 
+
+## Pre-requisites
+
+Before we begin setup up the cluster, we need to setup some tools in our development environment.
+
+
 -   Install `docker` on your laptop (with support for `BUILD_KIT`)
 
-    -   We suggest you to do its [simple
+    -   We suggest you to do Dockers' [simple
         tutorial](https://docs.docker.com/get-started/) after
-        installation.
+        installation, to get more familiar with Docker.
+    
 
--   Create a Google Cloud Platform account.
+- Install `kubectl` on your laptop.
 
--   Go to Google Cloud Platform (GCP) and create a project in the GCP
+- Install `helm` on your laptop.
+
+- [Install the GCloud SDK](https://cloud.google.com/sdk/docs/install).
+
+- Install [Kustomize](https://kustomize.io/) version 3.2.0, this
+    tool will be used to deploy the KubeFlow instance. Version 3.2.0
+    is needed, as otherwise, the deployment of KubeFlow fails. For
+    the next commands to work, you need to add Kustomize 3.2.0 to
+    your path. This can be done as follows on Linux/WSL:
+
+    - Download the binary from [release v3.2.0](https://github.com/kubernetes-sigs/kustomize/releases/tag/v3.2.0)
+
+    - Copy the binary to `/usr/local/bin/kustomize`. After which
+    you may need to change the file permissions as (command 2).
+    Change `<version>` to `linux` when running on WSL/linux, or
+    `darwin` when running on an x86/amd64 macOS machine. For ARM
+    machines, you'll need to compile `kustomize` from source (using GO).
+
+    ``` bash
+    curl -LO https://github.com/kubernetes-sigs/kustomize/releases/download/v3.2.0/kustomize_3.2.0_<version>_amd64
+    mv kustomize_3.2.0_<version>_amd64 /usr/local/bin/kustomize
+    chmod +x /usr/local/bin/kustomize
+    ```
+
+    Check that kustomize works by running `kustomize –version` in your terminal.
+
+## Creating a GKE cluster
+- Create a Google Cloud Platform account.
+
+- Go to Google Cloud Platform (GCP) and create a project in the GCP
     environment (see also
     [docs](https://cloud.google.com/resource-manager/docs/creating-managing-projects)).
 
--   Setup and enable up billing in the project, this requires you to
+- Setup and enable up billing in the project, this requires you to
     have redeemed the Google Cloud Coupon in advance.
 
     -   Navigate to *Hamburger menu $\mapsto$ Billing* in the project
@@ -25,15 +61,13 @@ starts.
 
     -   Choose the Education coupon as the billing account and confirm.
 
--   Setup the Google Command Line Interface (CLI) toolchain:
-
-    -   [Install the SDK](https://cloud.google.com/sdk/docs/install).
+- Setup the Google Command Line Interface (CLI) toolchain:
 
     -   [Initialize the
         SDK](https://cloud.google.com/sdk/docs/initializing).\
         Use the project you created as the default project.
 
--   Enable the [Container Registry
+- Enable the [Container Registry
     API](https://cloud.google.com/container-registry/?hl=en_US) for your
     project. This might take a while to enable. This will be used to
     store and retrieve the Docker images. The Kubernetes cluster that
@@ -49,6 +83,14 @@ starts.
         be pushed. Instructions to set this up can be found
         [here](https://cloud.google.com/container-registry/docs/pushing-and-pulling#pushing_an_image_to_a_registry).
 
+    -   Fetch the credentials of the cluster using the Google Cloud SDK.
+
+    ``` bash
+    gcloud container clusters get-credentials <cluster-name> --zone us-central1-c --project <project-id>
+    ```
+
+    These credentials will be put in the `~/.kube` directory in your
+    Users Home directory `~` (on Linux).
     -   After initializing, you might want to test the setup by pushing
         a docker container to *gcr.io/project-id/image:tag*. This can be
         any image, but you might want to build the image found in
@@ -90,11 +132,11 @@ starts.
             docker push gcr.io/<project-id>/pytorch_dist_mnist
             ```
 
--   Enable the [Kubernetes Engine
+- Enable the [Kubernetes Engine
     API](https://cloud.google.com/container-engine/?hl=en_US). This
     might need to wait a while before this completes.
 
--   Create your cluster in the Kubernetes Engine API. Here we provide an
+- Create your cluster in the Kubernetes Engine API. Here we provide an
     overview of a minimal setup, you may later want to create a new
     cluster, or change settings to your liking.\
     Choose Kubernetes Engine in the *Hamburger menu* (left upper corner
@@ -157,167 +199,119 @@ starts.
     manually when you need the resources. Note that applying changes
     takes some time (up to a few minutes).
 
--   After creating the cluster, it's time to connect to the cluster!
+## Setup Kubernetes Dashboard
+Setup Kubernetes dashboard. Setting up the Kubernetes dashboard may
+be beneficial for debugging, as it allows you to see current
+deployments and the logs generated by them. Alternatively,
+`kubectl`, can be used to fetch logs and gain cluster information.
 
-    -   Install `kubectl` on your laptop.
+-   ``` bash
+    helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard/
+    helm repo update
+    helm install kubernetes-dashboard kubernetes-dashboard/kubernetes-dashboard
+    ```
 
-    -   Install `helm` on your laptop.
+-   (Windows WSL only) When running in WSL2, port-forwarding
+    localhost needs to be enabled. This can be done by creating or
+    altering the `%UserProfile%.wslconfig` file on your local
+    machine. The following must be added (under the section `[wsl]`
+    if the file already exists).
 
-    -   Fetch the credentials of the cluster using the Google Cloud SDK.
+    ``` bash
+    [wsl]
+    localhostForwarding=true
+    ```
 
-        ``` bash
-        gcloud container clusters get-credentials <cluster-name> --zone us-central1-c --project <project-id>
-        ```
+    Afterwards, open a `Powershell` command prompt with
+    Administrator rights, and run
 
-        These credentials will be put in the ` /.kube` directory in your
-        Users Home directory ` /` (on Linux).
+    ``` bash
+    Restart-Service LxssManager
+    ```
 
--   Setup Kubernetes dashboard. Setting up the Kubernetes dashboard may
-    be beneficial for debugging, as it allows you to see current
-    deployments and the logs generated by them. Alternatively,
-    `kubectl`, can be used to fetch logs and gain cluster information.
+    To restart the Windows Subsystem for Linux Manager, such that
+    ports can be forwarded to `localhost:port`
 
-    -   ``` bash
-        helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard/
-        helm repo update
-        helm install kubernetes-dashboard kubernetes-dashboard/kubernetes-dashboard
-        ```
+-   After running the last command, information about the deployment
+    is given. After the deployment completes, you can port-forward
+    using kubectl to connect to the dashboard from your own local
+    machine.
 
-    -   (Windows WSL only) When running in WSL2, port-forwarding
-        localhost needs to be enabled. This can be done by creating or
-        altering the `%UserProfile%.wslconfig` file on your local
-        machine. The following must be added (under the section `[wsl]`
-        if the file already exists).
+    ``` bash
+    export POD_NAME=$(kubectl get pods -n default -l "app.kubernetes.io/name=kubernetes-dashboard,app.kubernetes.io/instance=kubernetes-dashboard" -o jsonpath="{.items[0].metadata.name}")
+    echo https://127.0.0.1:8443/
+    kubectl -n default port-forward $POD_NAME 8443:8443
+    ```
 
-        ``` bash
-        [wsl]
-        localhostForwarding=true
-        ```
+    And then forward using the following, this will run as a
+    blocking command, so you may want to start another terminal for
+    the next command. Effectively it creates a tunnel from your
+    *local* machine (laptop) into the `kubernetes-dashboard` pods on
+    your cluster.
 
-        Afterwards, open a `Powershell` command prompt with
-        Administrator rights, and run
+-   To login, the kubeconfig generated by the Google Cloud SDK can
+    be used. Note that the connection is self-signed.\
+    To do so, navigate in your browser to <https://localhost:8443>,
+    and login using the file located in ` /.kube/config`.
 
-        ``` bash
-        Restart-Service LxssManager
-        ```
+-   When on WSL(2), use [this Microsoft
+    devblog](https://devblogs.microsoft.com/commandline/access-linux-filesystems-in-windows-and-wsl-2/#accessing-these-files-with-file-explorer)
+    to see how you can access the files in your WSL sandbox.
 
-        To restart the Windows Subsystem for Linux Manager, such that
-        ports can be forwarded to `localhost:port`
+-   (Chromium based browsers only) You may need to change the
+    setting in your browser, to allow for unsecure localhost
+    connections. Set the following configuration to `true`.
 
-    -   After running the last command, information about the deployment
-        is given. After the deployment completes, you can port-forward
-        using kubectl to connect to the dashboard from your own local
-        machine.
+    <chrome://flags/#allow-insecure-localhost>
 
-        ``` bash
-        export POD_NAME=$(kubectl get pods -n default -l "app.kubernetes.io/name=kubernetes-dashboard,app.kubernetes.io/instance=kubernetes-dashboard" -o jsonpath="{.items[0].metadata.name}")
-        echo https://127.0.0.1:8443/
-        kubectl -n default port-forward $POD_NAME 8443:8443
-        ```
+## Setup KubeFlow
+Setting up KubeFlow. In this project, we use KubeFlow to create
+`PyTorchJob`s which will sport the training process. For this, we
+will use a custom (and relatively bare) configuration.
 
-        And then forward using the following, this will run as a
-        blocking command, so you may want to start another terminal for
-        the next command. Effectively it creates a tunnel from your
-        *local* machine (laptop) into the `kubernetes-dashboard` pods on
-        your cluster.
+-   ``` bash
+    git clone https://github.com/kubeflow/manifests.git --branch v1.3-branch && cd manifests
+    ```
 
-    -   To login, the kubeconfig generated by the Google Cloud SDK can
-        be used. Note that the connection is self-signed.\
-        To do so, navigate in your browser to <https://localhost:8443>,
-        and login using the file located in ` /.kube/config`.
+-   Install the Kubeflow components.
 
-    -   When on WSL(2), use [this Microsoft
-        devblog](https://devblogs.microsoft.com/commandline/access-linux-filesystems-in-windows-and-wsl-2/#accessing-these-files-with-file-explorer)
-        to see how you can access the files in your WSL sandbox.
+    **Setup cert-manager**
 
-    -   (Chromium based browsers only) You may need to change the
-        setting in your browser, to allow for unsecure localhost
-        connections. Set the following configuration to `true`.
+    ``` bash
+    kustomize build common/cert-manager/cert-manager/base | kubectl apply -f -
+    kustomize build common/cert-manager/kubeflow-issuer/base | kubectl apply -f -
+    ```
 
-        <chrome://flags/#allow-insecure-localhost>
+    **Setup Isto**
 
--   Setting up KubeFlow. In this project, we use KubeFlow to create
-    `PyTorchJob`s which will sport the training process. For this, we
-    will use a custom (and relatively bare) configuration.
+    ``` bash
+    kustomize build common/istio-1-9/istio-crds/base | kubectl apply -f -
+    kustomize build common/istio-1-9/istio-namespace/base | kubectl apply -f -
+    kustomize build common/istio-1-9/istio-install/base | kubectl apply -f -
+    kustomize build common/dex/overlays/istio | kubectl apply -f -
+    kustomize build common/oidc-authservice/base | kubectl apply -f -
+    ```
 
-    -   Install [Kustomize](https://kustomize.io/) version 3.2.0, this
-        tool will be used to deploy the KubeFlow instance. Version 3.2.0
-        is needed, as otherwise, the deployment of KubeFlow fails. For
-        the next commands to work, you need to add Kustomize 3.2.0 to
-        your path. This can be done as follows on Linux/WSL:
+    **Setup knative**
 
-        -   Download the binary from [release
-            v3.2.0](https://github.com/kubernetes-sigs/kustomize/releases/tag/v3.2.0)
+    ``` bash
+    kustomize build common/knative/knative-serving/base | kubectl apply -f -
+    kustomize build common/istio-1-9/cluster-local-gateway/base | kubectl apply -f -
+    ```
 
-        -   Copy the binary to `/usr/local/bin/kustomize`. After which
-            you may need to change the file permissions as (command 2).
-            Change `<version>` to `linux` when running on WSL/linux, or
-            `darwin` when running on an x86/amd64 macOS machine. For ARM
-            machines, you'll need to compile `kustomize` from source
-            (using GO).
+    **Setup KubeFlow**
 
-            ``` bash
-            curl -LO https://github.com/kubernetes-sigs/kustomize/releases/download/v3.2.0/kustomize_3.2.0_<version>_amd64
-            mv kustomize_3.2.0_<version>_amd64 /usr/local/bin/kustomize
-            chmod +x /usr/local/bin/kustomize
-            ```
+    ``` bash
+    kustomize build common/kubeflow-namespace/base | kubectl apply -f -
+    kustomize build common/kubeflow-roles/base | kubectl apply -f -
+    kustomize build common/istio-1-9/kubeflow-istio-resources/base | kubectl apply -f -
+    ```
 
-            Check that kustomize works by running `kustomize –version`
-            in your terminal.
+    **Setup PyTorch-Operator**
 
-    -   ``` bash
-        git clone https://github.com/kubeflow/manifests.git --branch v1.3-branch && cd manifests
-        ```
-
-    -   Install the Kubeflow components.
-
-        **Setup cert-manager**
-
-        ``` bash
-        kustomize build common/cert-manager/cert-manager/base | kubectl apply -f -
-        kustomize build common/cert-manager/kubeflow-issuer/base | kubectl apply -f -
-        ```
-
-        **Setup Isto**
-
-        ``` bash
-        kustomize build common/istio-1-9/istio-crds/base | kubectl apply -f -
-        kustomize build common/istio-1-9/istio-namespace/base | kubectl apply -f -
-        kustomize build common/istio-1-9/istio-install/base | kubectl apply -f -
-        kustomize build common/dex/overlays/istio | kubectl apply -f -
-        kustomize build common/oidc-authservice/base | kubectl apply -f -
-        ```
-
-        **Setup knative**
-
-        ``` bash
-        kustomize build common/knative/knative-serving/base | kubectl apply -f -
-        kustomize build common/istio-1-9/cluster-local-gateway/base | kubectl apply -f -
-        ```
-
-        **Setup KubeFlow**
-
-        ``` bash
-        kustomize build common/kubeflow-namespace/base | kubectl apply -f -
-        kustomize build common/kubeflow-roles/base | kubectl apply -f -
-        kustomize build common/istio-1-9/kubeflow-istio-resources/base | kubectl apply -f -
-        ```
-
-        **Setup PyTorch-Operator**
-
-        ``` bash
-        kustomize build apps/pytorch-job/upstream/overlays/kubeflow | kubectl apply -f -
-        ```
-
-# In class instruction 
-
-After preparing and installing the tools on GCP and your machine, we are
-ready to launch our desired experiment on the prepared cluster.
-
-**Goal**: We are going to run an experiment with two clients using a CNN
-model training on the MNIST dataset. We evaluate the learning method
-with accuracy, training loss, and training time. We will explain the
-details in the class.
+    ``` bash
+    kustomize build apps/pytorch-job/upstream/overlays/kubeflow | kubectl apply -f -
+    ```
 
 ## Create experiment Namespace 
 
@@ -340,7 +334,7 @@ containers on potentially different nodes require read-write access to a
 single volume. One way to resolve this is to make use of Google
 Firestore (or equivalent on your service provider of choice). However,
 this will incur significant operating costs, as operation starts at 1
-TiB ( 200 USD per month). As such, we will deploy our NFS on our
+TiB ($200 USD per month). As such, we will deploy our NFS on our
 cluster.
 
 In case this does not need your scalability requirements, you may want
