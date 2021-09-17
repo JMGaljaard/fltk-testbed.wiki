@@ -5,13 +5,13 @@ set up in your development environment before working with the
 (Kubernetes) FLTK. Please make sure you install all of them before class
 starts.
 
-**N.B.** this tutorial assumes that you've gone through [Deployment](Deployment.md) first.
+**N.B.** this tutorial assumes that you've gone through [Deployment](Deployment) first.
 In case you haven't already, doing that first will make this tutorial easier.
 
 
 ## Pre-requisites
 
-Make sure to have properly installed and set up the tools as described in [Deployment](Deployment.md#pre-requisites).
+Make sure to have properly installed and set up the tools as described in [Deployment](Deployment#pre-requisites).
 As this is a local deployment, `gcloud sdk` needs not be installed for this tutorial.
 
 
