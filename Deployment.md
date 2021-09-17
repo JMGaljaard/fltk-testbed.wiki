@@ -73,7 +73,7 @@ set up in your development environment before working with the
     such, changes you make to your project will require you to push
     changes to this registry.
 
-    **N.B.** that the registry keeps track of all the builds you push.
+    ⚠️ **N.B.** that the registry keeps track of all the builds you push.
     Each GB of data that you use in the registry incurs a (small) cost,
     so it may be advisable to remove old builds to reduce costs.
 

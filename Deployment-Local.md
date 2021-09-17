@@ -1,7 +1,7 @@
 # Deployment (Local) 
 In this tutorial we will go through the steps to deploy Kubernetes FLTK using MiniKube.
 
-**N.B.** this tutorial assumes that you've gone through [Deployment](Deployment) first.
+⚠️ **N.B.** this tutorial assumes that you've gone through [Deployment](Deployment) first.
 In case you haven't already, doing that first will make this tutorial easier.
 
 
@@ -20,8 +20,8 @@ To set up Minikube follow the getting started guide of [MiniKube](https://miniku
 Follow the instructions until the starting of starting your MiniKube cluster.
 
 
-**N.B.** if you are running a rolling release, or have just updated your kernel on your
-machine, make sure to reboot your machine first.
+⚠ ️**N.B.** when you have updated the kernel of your Linux machine make sure to reboot your machine first. 
+Otherwise, MiniKube will fail with starting the cluster.
 
 In case you haven't already started the cluster, run
 
@@ -55,7 +55,7 @@ minikube addons enable metrics-server
 Because the cluster will need images that we build locally, we need to make use of the in-cluster
 Docker deamon. For this follow the following [instructions](https://minikube.sigs.k8s.io/docs/handbook/pushing/#1-pushing-directly-to-the-in-cluster-docker-daemon-docker-env).
 
-**N.B.** the `eval $(minikube docker-env)` command needs to be run each time in a new terminal if you want to 
+**️N.B.** the `eval $(minikube docker-env)` command needs to be run each time in a new terminal if you want to 
 push images to the 'incluster' registry. Not doing so may result in unexpected behavior and errors.
 
 Also, remember to set the `imagePullPolicy` to `IfNotPresent` or `Never`, s.t. only local images are used.
@@ -94,7 +94,7 @@ kubectl create namespace test
 
 ## Installing NFS
 For FLTK, we make use of the *nfs-server-provisioner* Helm chart maintained
-by *kvaps*, as such we need to install it incase it is not yet 
+by *kvaps*, as such we need to install it in case it is not yet 
 Running the following commands will deploy a *nfs-server* instance
 (named *nfs-server*) with the default configuration. In addition, it
 creates a Persistent Volume of *20 Gi*, allowing for *20 Gi*
@@ -116,11 +116,11 @@ description provided in
 Which creates a Persistent Volume that uses the values provided in
 `./charts/fltk-values.yaml`.
 
-N.B. If you wish to use a Volume as both ReadWriteOnce and ReadOnlyMany,
-GCE does NOT provide this functionality You'll need to either create a
-ReadWriteMany Volume with read-only Claims, or ensure that the writer
+⚠️ **N.B.** if you wish to use a Volume as both `ReadWriteOnce` and `ReadOnlyMany`,
+GCE does NOT provide this functionality. You'll need to either create a
+`ReadWriteMany` Volume with read-only Claims, or ensure that the writer
 completes before the readers are spawned (and thus allowing for
-ReadWriteOnce to be allowed during deployment). For more information
+`ReadWriteOnce` to be allowed during deployment). For more information
 consult the Kubernetes and GKE Kubernetes.
 
 ## Building a Local Docker container
@@ -182,7 +182,7 @@ DOCKER_BUILDKIT=1 docker build . --tag gcr.io/<project-id>/fltk
 docker push gcr.io/<project-id>/fltk
 ```
 
-**N.B.** You can use the same image name as you used for your GKE project.
+⚠️ **N.B.** You can use the same image name as you used for your GKE project.
 NOTE however, that you must've runm the `eval $(minikube docker-env)` command before running 
 the previous docker `build` and `push` command.
 
