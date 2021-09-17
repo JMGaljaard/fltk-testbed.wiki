@@ -1,14 +1,12 @@
-# Preparation 
-
-In this section, you should prepare the following tools that need to be
-set up in your development environment before working with the
-(Kubernetes) FLTK. Please make sure you install all of them before class
-starts.
-
+# Deployment
+In this tutorial we will go through the steps to deploy Kubernetes FLTK using Google Kubernetes Engine. 
+Many of the commands will work under different service providers, but be aware that certain components
+need to be updated in case you are using a provider such as AWS.
 
 ## Pre-requisites
-
-Before we begin setup up the cluster, we need to setup some tools in our development environment.
+In this section, you should prepare the following tools that need to be
+set up in your development environment before working with the
+(Kubernetes) FLTK. Before we begin setup up the cluster, we need to setup some tools in our development environment.
 
 
 -   Install `docker` on your laptop (with support for `BUILD_KIT`)

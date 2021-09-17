@@ -1,9 +1,5 @@
-# Preparation 
-
-In this section, you should prepare the following tools that need to be
-set up in your development environment before working with the
-(Kubernetes) FLTK. Please make sure you install all of them before class
-starts.
+# Deployment (Local) 
+In this tutorial we will go through the steps to deploy Kubernetes FLTK using MiniKube.
 
 **N.B.** this tutorial assumes that you've gone through [Deployment](Deployment) first.
 In case you haven't already, doing that first will make this tutorial easier.
