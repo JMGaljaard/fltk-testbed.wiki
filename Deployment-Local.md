@@ -179,7 +179,6 @@ up your builds when adding Python dependencies to your project.
 ``` bash
 eval $(minikube docker-env)
 DOCKER_BUILDKIT=1 docker build . --tag gcr.io/<project-id>/fltk
-docker push gcr.io/<project-id>/fltk
 ```
 
 ⚠️ **N.B.** You can use the same image name as you used for your GKE project.
